@@ -1,6 +1,7 @@
 # A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs with jumps
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.17087-b31b1b.svg)](https://arxiv.org/abs/2611.17087)
+[![DOI](https://zenodo.org/badge/github/1455784175.svg)](https://doi.org/10.5281/zenodo.25020625)
 
 **Chunrong Feng and Christian Garry** · Department of Mathematical Sciences, Durham University
 
@@ -68,7 +69,7 @@ A cohort directory holds the checkpoints (`ckpt/`), their index (`checkpoints.js
 
 ## Citation
 
-Citation details are available in GitHub’s **Cite this repository** menu and in [`CITATION.cff`](CITATION.cff).
+Version 0.1.0 of the code, results and checkpoints is archived on [Zenodo](https://doi.org/10.5281/zenodo.25020626). For the paper citation, see GitHub’s **Cite this repository** menu or [`CITATION.cff`](CITATION.cff).
 
 ## Licensing
 
