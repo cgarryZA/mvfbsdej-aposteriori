@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the paper at https://arxiv.org/abs/2611.17087."
 title: "Reproduction code for A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs with jumps"
 version: 0.1.0
+date-released: 2026-12-09
 abstract: >-
   Code and data for reproducing the paper's experiments. Software by Christian
   Garry, licensed under MIT. Results and checkpoints by Chunrong Feng and
