@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper at https://arxiv.org/abs/2611.17087."
+title: "Reproduction code for A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs with jumps"
+version: 0.1.0
+abstract: >-
+  Code and data for reproducing the paper's experiments. Software by Christian
+  Garry, licensed under MIT. Results and checkpoints by Chunrong Feng and
+  Christian Garry, licensed under CC BY 4.0.
+authors:
+  - family-names: Garry
+    given-names: Christian
+    affiliation: "Department of Mathematical Sciences, Durham University"
+    email: christian.t.garry@durham.ac.uk
+keywords:
+  - a posteriori error estimation
+  - forward-backward stochastic differential equations
+  - McKean-Vlasov equations
+  - mean-field
+  - jump processes
+  - Euler scheme
+  - deep BSDE solvers
+repository-code: "https://github.com/cgarryZA/mvfbsdej-aposteriori"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs with jumps"
+  authors:
+    - family-names: Feng
+      given-names: Chunrong
+    - family-names: Garry
+      given-names: Christian
+  year: 2026
+  url: "https://arxiv.org/abs/2611.17087"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.17087"
+      description: arXiv preprint
+references:
+  - type: article
+    title: "Well-posedness of fully coupled McKean–Vlasov FBSDEs with jumps under full-tuple law dependence"
+    url: "https://arxiv.org/abs/2608.23203"
+    authors:
+      - family-names: Feng
+        given-names: Chunrong
+      - family-names: Garry
+        given-names: Christian
+    year: 2026

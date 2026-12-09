@@ -1,0 +1,71 @@
+{
+  "experiment": "aposteriori_linear_thm2_exact",
+  "params": {
+    "T": 1.0,
+    "a_bar": 0.2,
+    "beta1": 1.0,
+    "beta2": 1.0,
+    "sig0": 0.5,
+    "h0": 0.5,
+    "nu1": 1.0,
+    "c_bar": 0.2,
+    "G": 1.0,
+    "G_bar": 0.2,
+    "x0_mean": 0.0,
+    "x0_std": 1.0
+  },
+  "coarse": [
+    15,
+    30,
+    60,
+    120,
+    240
+  ],
+  "rows": [
+    {
+      "N": 15,
+      "tau": 0.06666666666666667,
+      "Dc_population": 0.02434485751390003,
+      "R_population": 0.02392203307905553,
+      "Dc_over_R_population": 1.0176751045133658,
+      "max_cell_xy_error": 0.02392203307905527,
+      "terminal_xy_error": 0.00042282443484476027
+    },
+    {
+      "N": 30,
+      "tau": 0.03333333333333333,
+      "Dc_population": 0.010314089640527616,
+      "R_population": 0.01021119500625965,
+      "Dc_over_R_population": 1.0100766496188633,
+      "max_cell_xy_error": 0.010211195006259555,
+      "terminal_xy_error": 0.00010289463426806009
+    },
+    {
+      "N": 60,
+      "tau": 0.016666666666666666,
+      "Dc_population": 0.004669756935795987,
+      "R_population": 0.0046443731172911085,
+      "Dc_over_R_population": 1.0054654994040797,
+      "max_cell_xy_error": 0.004644373117291156,
+      "terminal_xy_error": 2.5383818504831032e-05
+    },
+    {
+      "N": 120,
+      "tau": 0.008333333333333333,
+      "Dc_population": 0.002210109531869583,
+      "R_population": 0.002203805360028963,
+      "Dc_over_R_population": 1.0028605846754712,
+      "max_cell_xy_error": 0.002203805360028621,
+      "terminal_xy_error": 6.304171840962102e-06
+    },
+    {
+      "N": 240,
+      "tau": 0.004166666666666667,
+      "Dc_population": 0.0010734871803197586,
+      "R_population": 0.0010719163174526436,
+      "Dc_over_R_population": 1.0014654715499136,
+      "max_cell_xy_error": 0.0010719163174526258,
+      "terminal_xy_error": 1.5708628671327247e-06
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "basis": "LIN",
+ "continuation": false,
+ "dev_seeds": [
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109
+ ],
+ "med_final_incY": 4.298118177856521e-08,
+ "med_min_holdout_mse": 8.891010622380694,
+ "n_configs": 22,
+ "ridge": 0.0,
+ "selected": "LIN_r0_t0.75",
+ "stable_thetas": [
+  0.25,
+  0.5,
+  0.75
+ ],
+ "theta": 0.75
+}

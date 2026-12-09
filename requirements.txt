@@ -1,0 +1,7 @@
+# Pinned dependencies for reproducing the paper, tested with Python 3.12.
+# run.sh installs fbsdej-certify from the wheel in deps/. requirements-lock.txt pins every package of the
+# tested environment.
+numpy==2.3.2
+torch==2.6.0
+scipy==1.16.1
+pytest==9.0.2

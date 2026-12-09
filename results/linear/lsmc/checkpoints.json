@@ -1,0 +1,330 @@
+{
+  "_config": {
+    "budgets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      20,
+      30
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "cells": {
+    "0_0": {
+      "path": "ckpt/0_0.pt"
+    },
+    "0_1": {
+      "path": "ckpt/0_1.pt"
+    },
+    "0_2": {
+      "path": "ckpt/0_2.pt"
+    },
+    "0_3": {
+      "path": "ckpt/0_3.pt"
+    },
+    "0_4": {
+      "path": "ckpt/0_4.pt"
+    },
+    "0_5": {
+      "path": "ckpt/0_5.pt"
+    },
+    "0_6": {
+      "path": "ckpt/0_6.pt"
+    },
+    "0_7": {
+      "path": "ckpt/0_7.pt"
+    },
+    "0_8": {
+      "path": "ckpt/0_8.pt"
+    },
+    "0_9": {
+      "path": "ckpt/0_9.pt"
+    },
+    "12_0": {
+      "path": "ckpt/12_0.pt"
+    },
+    "12_1": {
+      "path": "ckpt/12_1.pt"
+    },
+    "12_2": {
+      "path": "ckpt/12_2.pt"
+    },
+    "12_3": {
+      "path": "ckpt/12_3.pt"
+    },
+    "12_4": {
+      "path": "ckpt/12_4.pt"
+    },
+    "12_5": {
+      "path": "ckpt/12_5.pt"
+    },
+    "12_6": {
+      "path": "ckpt/12_6.pt"
+    },
+    "12_7": {
+      "path": "ckpt/12_7.pt"
+    },
+    "12_8": {
+      "path": "ckpt/12_8.pt"
+    },
+    "12_9": {
+      "path": "ckpt/12_9.pt"
+    },
+    "1_0": {
+      "path": "ckpt/1_0.pt"
+    },
+    "1_1": {
+      "path": "ckpt/1_1.pt"
+    },
+    "1_2": {
+      "path": "ckpt/1_2.pt"
+    },
+    "1_3": {
+      "path": "ckpt/1_3.pt"
+    },
+    "1_4": {
+      "path": "ckpt/1_4.pt"
+    },
+    "1_5": {
+      "path": "ckpt/1_5.pt"
+    },
+    "1_6": {
+      "path": "ckpt/1_6.pt"
+    },
+    "1_7": {
+      "path": "ckpt/1_7.pt"
+    },
+    "1_8": {
+      "path": "ckpt/1_8.pt"
+    },
+    "1_9": {
+      "path": "ckpt/1_9.pt"
+    },
+    "20_0": {
+      "path": "ckpt/20_0.pt"
+    },
+    "20_1": {
+      "path": "ckpt/20_1.pt"
+    },
+    "20_2": {
+      "path": "ckpt/20_2.pt"
+    },
+    "20_3": {
+      "path": "ckpt/20_3.pt"
+    },
+    "20_4": {
+      "path": "ckpt/20_4.pt"
+    },
+    "20_5": {
+      "path": "ckpt/20_5.pt"
+    },
+    "20_6": {
+      "path": "ckpt/20_6.pt"
+    },
+    "20_7": {
+      "path": "ckpt/20_7.pt"
+    },
+    "20_8": {
+      "path": "ckpt/20_8.pt"
+    },
+    "20_9": {
+      "path": "ckpt/20_9.pt"
+    },
+    "2_0": {
+      "path": "ckpt/2_0.pt"
+    },
+    "2_1": {
+      "path": "ckpt/2_1.pt"
+    },
+    "2_2": {
+      "path": "ckpt/2_2.pt"
+    },
+    "2_3": {
+      "path": "ckpt/2_3.pt"
+    },
+    "2_4": {
+      "path": "ckpt/2_4.pt"
+    },
+    "2_5": {
+      "path": "ckpt/2_5.pt"
+    },
+    "2_6": {
+      "path": "ckpt/2_6.pt"
+    },
+    "2_7": {
+      "path": "ckpt/2_7.pt"
+    },
+    "2_8": {
+      "path": "ckpt/2_8.pt"
+    },
+    "2_9": {
+      "path": "ckpt/2_9.pt"
+    },
+    "30_0": {
+      "path": "ckpt/30_0.pt"
+    },
+    "30_1": {
+      "path": "ckpt/30_1.pt"
+    },
+    "30_2": {
+      "path": "ckpt/30_2.pt"
+    },
+    "30_3": {
+      "path": "ckpt/30_3.pt"
+    },
+    "30_4": {
+      "path": "ckpt/30_4.pt"
+    },
+    "30_5": {
+      "path": "ckpt/30_5.pt"
+    },
+    "30_6": {
+      "path": "ckpt/30_6.pt"
+    },
+    "30_7": {
+      "path": "ckpt/30_7.pt"
+    },
+    "30_8": {
+      "path": "ckpt/30_8.pt"
+    },
+    "30_9": {
+      "path": "ckpt/30_9.pt"
+    },
+    "3_0": {
+      "path": "ckpt/3_0.pt"
+    },
+    "3_1": {
+      "path": "ckpt/3_1.pt"
+    },
+    "3_2": {
+      "path": "ckpt/3_2.pt"
+    },
+    "3_3": {
+      "path": "ckpt/3_3.pt"
+    },
+    "3_4": {
+      "path": "ckpt/3_4.pt"
+    },
+    "3_5": {
+      "path": "ckpt/3_5.pt"
+    },
+    "3_6": {
+      "path": "ckpt/3_6.pt"
+    },
+    "3_7": {
+      "path": "ckpt/3_7.pt"
+    },
+    "3_8": {
+      "path": "ckpt/3_8.pt"
+    },
+    "3_9": {
+      "path": "ckpt/3_9.pt"
+    },
+    "4_0": {
+      "path": "ckpt/4_0.pt"
+    },
+    "4_1": {
+      "path": "ckpt/4_1.pt"
+    },
+    "4_2": {
+      "path": "ckpt/4_2.pt"
+    },
+    "4_3": {
+      "path": "ckpt/4_3.pt"
+    },
+    "4_4": {
+      "path": "ckpt/4_4.pt"
+    },
+    "4_5": {
+      "path": "ckpt/4_5.pt"
+    },
+    "4_6": {
+      "path": "ckpt/4_6.pt"
+    },
+    "4_7": {
+      "path": "ckpt/4_7.pt"
+    },
+    "4_8": {
+      "path": "ckpt/4_8.pt"
+    },
+    "4_9": {
+      "path": "ckpt/4_9.pt"
+    },
+    "6_0": {
+      "path": "ckpt/6_0.pt"
+    },
+    "6_1": {
+      "path": "ckpt/6_1.pt"
+    },
+    "6_2": {
+      "path": "ckpt/6_2.pt"
+    },
+    "6_3": {
+      "path": "ckpt/6_3.pt"
+    },
+    "6_4": {
+      "path": "ckpt/6_4.pt"
+    },
+    "6_5": {
+      "path": "ckpt/6_5.pt"
+    },
+    "6_6": {
+      "path": "ckpt/6_6.pt"
+    },
+    "6_7": {
+      "path": "ckpt/6_7.pt"
+    },
+    "6_8": {
+      "path": "ckpt/6_8.pt"
+    },
+    "6_9": {
+      "path": "ckpt/6_9.pt"
+    },
+    "8_0": {
+      "path": "ckpt/8_0.pt"
+    },
+    "8_1": {
+      "path": "ckpt/8_1.pt"
+    },
+    "8_2": {
+      "path": "ckpt/8_2.pt"
+    },
+    "8_3": {
+      "path": "ckpt/8_3.pt"
+    },
+    "8_4": {
+      "path": "ckpt/8_4.pt"
+    },
+    "8_5": {
+      "path": "ckpt/8_5.pt"
+    },
+    "8_6": {
+      "path": "ckpt/8_6.pt"
+    },
+    "8_7": {
+      "path": "ckpt/8_7.pt"
+    },
+    "8_8": {
+      "path": "ckpt/8_8.pt"
+    },
+    "8_9": {
+      "path": "ckpt/8_9.pt"
+    }
+  }
+}

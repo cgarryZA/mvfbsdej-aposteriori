@@ -1,0 +1,82 @@
+name: CI
+# Test suite in the tested environment (requirements-lock.txt, CPU). GPU experiments are not run here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Set up the locked Linux environment
+        run: |
+          ./run.sh
+          test "$(cat .venv/.requirements)" = requirements-lock.txt
+      # Plotting is optional elsewhere; here its pins (the plot extra of pyproject.toml) are added so that
+      # tests/test_plotting.py runs.
+      - name: Install the optional plotting pins
+        run: .venv/bin/python -m pip install matplotlib==3.10.5 pyparsing==3.2.5
+      - name: Test
+        run: .venv/bin/python -m pytest -q
+      # A checkout masks a package left out of pyproject.toml, so the wheel is built from a clean export of the commit
+      # and installed outside the checkout. Its environment is separate from the locked one above: it directly installs
+      # numpy==2.3.2, scipy==1.16.1, the bundled estimator wheel and the built wheel, without torch, and the wheel is
+      # used from another directory.
+      - name: Build the wheel from a clean export of the commit
+        run: |
+          mkdir "$RUNNER_TEMP/src" "$RUNNER_TEMP/dist"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/src"
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist" "$RUNNER_TEMP/src"
+      - name: Install the wheel into a fresh environment outside the checkout
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/wheel-env"
+          uv pip install --python "$RUNNER_TEMP/wheel-env/bin/python" numpy==2.3.2 scipy==1.16.1             deps/fbsdej_certify-0.1.2-py3-none-any.whl "$RUNNER_TEMP"/dist/mvfbsdej-*.whl
+      - name: Smoke-test the installed wheel without PyTorch
+        run: |
+          mkdir "$RUNNER_TEMP/wheel-run"
+          cd "$RUNNER_TEMP/wheel-run"
+          "$RUNNER_TEMP/wheel-env/bin/python" -I - "$RUNNER_TEMP/src/mvfbsdej" <<'PY'
+          import importlib
+          import math
+          import pathlib
+          import sys
+
+          import mvfbsdej
+          from mvfbsdej.linear.continuous import BASE, exact_unperturbed_row
+
+          assert "site-packages" in pathlib.Path(mvfbsdej.__file__).parts, mvfbsdej.__file__
+          source = pathlib.Path(sys.argv[1])
+          modules = sorted(
+              ".".join(("mvfbsdej", *p.relative_to(source).with_suffix("").parts)).removesuffix(".__init__")
+              for p in source.rglob("*.py"))
+          assert len(modules) > 20, modules
+          for name in modules:
+              try:
+                  importlib.import_module(name)
+              except ModuleNotFoundError as e:
+                  if e.name != "torch" or name != "mvfbsdej.methods.neural":
+                      raise AssertionError(f"{name}: {e}") from e
+          row = exact_unperturbed_row(BASE, 15)
+          for key, want in (("Dc_population", 0.02434485751390003), ("R_population", 0.02392203307905553)):
+              assert math.isclose(row[key], want, rel_tol=1e-10), (key, row[key], want)
+          print(f"imported {len(modules)} modules; Dc_population = {row['Dc_population']!r}")
+          PY
+
+  # pyproject.toml declares Python 3.11 as the oldest supported version; the reproduction environment above is 3.12.
+  oldest-python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the pinned packages and the bundled estimator wheel for Python 3.11
+        run: |
+          uv venv --python 3.11 --seed .venv
+          .venv/bin/python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          .venv/bin/python -m pip install --no-index --no-deps deps/fbsdej_certify-0.1.2-py3-none-any.whl
+      - name: Test from the source tree
+        run: .venv/bin/python -m pytest -q
