@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mvfbsdej"
-version = "0.1.0"
+version = "0.1.1"
 description = 'Code for the paper "A posteriori error estimates for fully coupled McKean–Vlasov FBSDEs with jumps".'
 readme = "README.md"
 requires-python = ">=3.11"

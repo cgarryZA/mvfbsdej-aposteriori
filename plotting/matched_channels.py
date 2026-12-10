@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .style import STYLE, save_figure
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 import numpy as np
 
 from experiments.common.results_io import read_json
@@ -53,31 +54,79 @@ def load_runs(results_dir):
     return docs
 
 
+def relative_errors(docs, mode):
+    """The signed relative errors 100(r/r_star - 1) in percent of the effectivity r = Dpi/Epi of one mode at the
+    plotted grid and target squared error, one row per feedback strength (ascending) and one column per seed."""
+    return np.array([[100 * ((r["Dpi"] / r["Epi"]) / (1 / (1 + strength**2)) - 1)
+                      for r in docs[strength]["rows"]
+                      if r["mode"] == mode and r["N"] == INTEGRAND_GRID and r["target_Dpi"] == INTEGRAND_TARGET]
+                     for strength in sorted(docs)])
+
+
 def plot_matched(docs, figs):
-    """Integrand effectivity versus feedback."""
-    betas = sorted(docs)
-    with plt.rc_context(STYLE):
-        fig, ax = plt.subplots(figsize=(4.4, 3.1), layout="constrained")
-        beta = np.linspace(.15, 2.15, 200)
-        ax.plot(beta, 1 / (1 + beta ** 2), color="black", lw=1.1,
-                label=r"$(1+\kappa_{\mathrm{F}}^{\,2})^{-1}$")
-        for mode, label, color, marker in (
-                ("Z", r"$Z$", "#009E73", "o"),
-                ("Uon", r"$U_\parallel$", "#CC79A7", "s"),
-                ("Uoff", r"$U_\perp$", "#E69F00", "^")):
-            vals = np.array([[r["Dpi"] / r["Epi"] for r in docs[b]["rows"]
-                              if r["mode"] == mode and r["target_Dpi"] == INTEGRAND_TARGET
-                              and r["N"] == INTEGRAND_GRID] for b in betas])
-            means = vals.mean(axis=1)
-            ax.errorbar(betas, means,
-                        yerr=[means - vals.min(axis=1), vals.max(axis=1) - means],
-                        fmt=marker, color=color, markersize=5, markerfacecolor="none",
-                        capsize=3, label=label)
-        ax.set(xlabel=r"Feedback coefficient $\kappa_{\mathrm{F}}$", ylabel="Effectivity",
-               xticks=[.3, 1, 2], ylim=(.1, 1.05), title=rf"Integrand prediction, $N={INTEGRAND_GRID}$")
-        ax.legend(loc="upper right", frameon=False, fontsize=9)
-        ax.grid(axis="y", alpha=.18)
-        save_figure(fig, figs, "fig_matched_channels.pdf")
+    """Plot the population effectivity and the signed relative errors of the three integrands."""
+    strengths = np.array(sorted(docs))
+    prediction = 1 / (1 + strengths**2)
+    positions = np.arange(len(strengths))
+    ticks = [f"{k:.1f}" for k in strengths]
+    channels = [
+        ("Z", r"$Z$", "o", "#007d72", -0.19),
+        ("Uon", r"$U_{\parallel}$", "s", "#a54786", 0.0),
+        ("Uoff", r"$U_{\perp}$", "^", "#ae6300", 0.19),
+    ]
+    style = {
+        **STYLE,
+        "font.family": "DejaVu Sans",
+        "mathtext.fontset": "stix",
+        "font.size": 11.5,
+        "axes.linewidth": 0.8,
+        "axes.edgecolor": "#61666b",
+        "axes.labelcolor": "#22262a",
+        "axes.axisbelow": True,
+        "xtick.color": "#343940",
+        "ytick.color": "#343940",
+        "text.color": "#171b20",
+    }
+    with plt.rc_context(style):
+        fig, (left, right) = plt.subplots(
+            1, 2, figsize=(10.2, 3.78), gridspec_kw={"width_ratios": [1, 1.26]}
+        )
+        fig.subplots_adjust(left=.075, right=.982, bottom=.18, top=.867, wspace=.30)
+        for ax in (left, right):
+            ax.set_xlabel(r"Feedback coefficient $\kappa_{\rm F}$", labelpad=6)
+            ax.tick_params(length=3.5, width=.7)
+            ax.grid(axis="y", color="#e2e5e7", linewidth=.65)
+
+        curve = np.linspace(.15, 2.15, 400)
+        left.plot(curve, 1 / (1 + curve**2), color="#25292d", lw=1.65)
+        left.scatter(strengths, prediction, s=28, color="#25292d", zorder=3)
+        for strength, exact in zip(strengths, prediction):
+            left.annotate(f"{exact:.3f}", (strength, exact), xytext=(6, 6),
+                          textcoords="offset points", fontsize=10.2)
+        left.set(xlim=(.1, 2.22), ylim=(.1, 1.05), xticks=strengths,
+                 xticklabels=ticks, ylabel="Exact effectivity")
+        left.yaxis.set_major_locator(MultipleLocator(.2))
+
+        right.axhline(0, color="#575c60", lw=.95, ls=(0, (4, 3)), zorder=2)
+        for mode, label, marker, color, offset in channels:
+            errors = relative_errors(docs, mode)
+            means = errors.mean(axis=1)
+            intervals = np.stack([means - errors.min(axis=1), errors.max(axis=1) - means])
+            bars = right.errorbar(
+                positions + offset, means, yerr=intervals, fmt=marker, color=color,
+                mfc=color, mec="white", mew=.8, ms=7.4, elinewidth=1.6, capsize=4.8, zorder=3,
+            )
+            for cap in bars.lines[1]:
+                cap.set_markeredgewidth(1.6)
+            right.plot([], [], marker=marker, ms=6.8, ls="none", color=color, label=label)
+
+        right.set(xlim=(-.45, 2.45), ylim=(-1.5, 1.5), xticks=positions,
+                  xticklabels=ticks, ylabel="Relative error (%)")
+        right.yaxis.set_major_locator(MultipleLocator(.5))
+        right.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}".replace("-", "−")))
+        right.legend(loc="lower center", bbox_to_anchor=(.5, 1.013), ncol=3,
+                     frameon=False, handletextpad=.3, columnspacing=1.1, borderaxespad=0)
+        save_figure(fig, figs, "fig_matched_channels.pdf", pad_inches=.13)
 
 
 def draw(results_dir, figs_dir):

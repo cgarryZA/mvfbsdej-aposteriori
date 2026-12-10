@@ -12,14 +12,14 @@ STYLE = {"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, 
 BUDGET_TICKS = [0, 25, 100, 400, 1600, 3200]
 
 
-def save_figure(fig, figs, name, tight=True):
+def save_figure(fig, figs, name, tight=True, pad_inches=.06):
     """Write a vector PDF with Type 42 fonts and without a variable creation timestamp, atomically, and close the
     figure; tight crops it to its drawn content, otherwise the figure keeps its own canvas."""
     figs = Path(figs)
     figs.mkdir(parents=True, exist_ok=True)
     target = figs / name
     temporary = target.with_suffix(".tmp.pdf")
-    crop = dict(bbox_inches="tight", pad_inches=.06) if tight else {}
+    crop = dict(bbox_inches="tight", pad_inches=pad_inches) if tight else {}
     with plt.rc_context({"pdf.fonttype": 42}):
         fig.savefig(temporary, metadata={"CreationDate": None}, **crop)
     temporary.replace(target)

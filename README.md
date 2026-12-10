@@ -47,7 +47,7 @@ Each row maps a result in the paper to the code under `experiments/` that produc
 
 | In the paper | Study module | Saved results |
 | --- | --- | --- |
-| Discrete two-sided equivalence on the linear benchmark (figure), with its seed, monotonicity, pure-jump and particle-law sweeps | [`linear/discrete.py`](experiments/linear/discrete.py) | `linear/discrete/*.json` |
+| Discrete two-sided equivalence on the linear benchmark (Section 7.1.1), with its seed, monotonicity, pure-jump and particle-law sweeps | [`linear/discrete.py`](experiments/linear/discrete.py) | `linear/discrete/*.json` |
 | Monotonicity constants of the linear and full-law benchmarks | [`linear/monotonicity.py`](experiments/linear/monotonicity.py) | `linear/monotonicity.json` |
 | Effectivity for range and kernel perturbations in the rectangular cases (table) | [`vector.py`](experiments/vector.py) | `linear/vector.json` |
 | Full-tuple-law benchmark: per-component effectivity (table) | [`fulllaw.py`](experiments/fulllaw.py) | `linear/fulllaw.json` |
@@ -69,7 +69,7 @@ A cohort directory holds the checkpoints (`ckpt/`), their index (`checkpoints.js
 
 ## Citation
 
-Version 0.1.0 of the code, results and checkpoints is archived on [Zenodo](https://doi.org/10.5281/zenodo.25020626). For the paper citation, see GitHub’s **Cite this repository** menu or [`CITATION.cff`](CITATION.cff).
+The code, results and checkpoints are archived on [Zenodo](https://doi.org/10.5281/zenodo.25020625). For the paper citation, see GitHub’s **Cite this repository** menu or [`CITATION.cff`](CITATION.cff).
 
 ## Licensing
 

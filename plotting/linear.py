@@ -1,15 +1,12 @@
-"""The figures of the linear benchmark: effectivity under grid refinement (fig_twosided_grid.pdf) and the
-continuous-time error and remainder comparison (fig_tau_continuous.pdf).
+"""The figure of the linear benchmark: the continuous-time error and remainder comparison (fig_tau_continuous.pdf).
 
-``draw(results_dir, figs_dir)`` reads linear/discrete/base.json, linear/continuous/main.json and
-linear/continuous/exact.json from ``results_dir``. Every input must be present and complete, and the sweep and the
-simulated continuous-time comparison must have a PASS verdict; a sweep's verdict and bands are those of its rows
-(``experiments.linear.discrete.summarise``).
+``draw(results_dir, figs_dir)`` reads linear/continuous/main.json and linear/continuous/exact.json from
+``results_dir``. Both inputs must be present and complete, and the simulated continuous-time comparison must have a
+PASS verdict.
 """
 import os
 
 from .style import STYLE, save_figure
-import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -115,38 +112,6 @@ def sweep_cells(doc, name):
     return cells
 
 
-def grid_effectivity(ax, rows, modes, cmin, cmax, title):
-    """Mean effectivity of each perturbation mode against the grid, over the measured band."""
-    Ns = sorted({r["N"] for r in rows})
-    for m in modes:
-        ys = [float(np.mean([discrete.effectivity(r) for r in rows if r["mode"] == m and r["N"] == N])) for N in Ns]
-        ax.semilogx(Ns, ys, "o-", ms=4, lw=1, label=m)
-    ax.axhspan(cmin, cmax, color="0.85", zorder=0)
-    ax.set_xticks(Ns)
-    ax.set_xticklabels([str(N) for N in Ns])
-    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.set_xlabel(r"time steps $N$ (grid)")
-    ax.set_ylabel(r"$\mathcal{D}_\pi/\mathcal{E}_\pi$")
-    ax.set_title(title)
-    ax.legend(fontsize=7, ncol=2, loc="upper right")
-
-
-def draw_twosided_grid(rows, cmin, cmax, figs_dir):
-    """Draw fig_twosided_grid.pdf: the effectivity of the checked validation rows under grid refinement, against
-    their band [cmin, cmax].
-
-    Returns:
-        The written path.
-    """
-    modes = sorted({r["mode"] for r in rows})
-    fig, one = plt.subplots(figsize=(4.4, 3.5))
-    grid_effectivity(one, rows, modes, cmin, cmax,
-                     "effectivity under grid refinement")
-    fig.tight_layout()
-    save_figure(fig, figs_dir, "fig_twosided_grid.pdf", tight=False)
-    return os.path.join(figs_dir, "fig_twosided_grid.pdf")
-
-
 def check_continuous_population(payload, population):
     """Reject an exact population input that does not belong to the simulated continuous-time payload."""
     if population.get("params") != payload.get("params"):
@@ -236,11 +201,8 @@ def plot_continuous(payload, figs, *, population):
 
 
 def draw(results_dir, figs_dir):
-    """Write fig_twosided_grid.pdf and fig_tau_continuous.pdf into ``figs_dir``; return their paths."""
+    """Write fig_tau_continuous.pdf into ``figs_dir``; return its path in a list."""
     os.makedirs(figs_dir, exist_ok=True)
-    val, _, summary = load_sweep(results_dir, BASE, "val (Fig 1)")
     simulated, population = load_continuous(results_dir)
-    written = [draw_twosided_grid(val["rows"], summary["D_over_E_min"], summary["D_over_E_max"], figs_dir)]
     plot_continuous(simulated, figs_dir, population=population)
-    written.append(os.path.join(figs_dir, "fig_tau_continuous.pdf"))
-    return written
+    return [os.path.join(figs_dir, "fig_tau_continuous.pdf")]

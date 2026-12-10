@@ -12,7 +12,7 @@ from plotting.__main__ import ROOT, draw_all  # noqa: E402
 
 FIGURES = ["fig_deepsolver_lqinventory.pdf", "fig_deepsolver_lsmc.pdf", "fig_inventory_control.pdf",
            "fig_matched_channels.pdf", "fig_nonlinear_mean.pdf", "fig_state_nonlinear.pdf",
-           "fig_tau_continuous.pdf", "fig_twosided_grid.pdf"]
+           "fig_tau_continuous.pdf"]
 
 
 def test_every_paper_figure_is_drawn_from_the_saved_results(tmp_path):
